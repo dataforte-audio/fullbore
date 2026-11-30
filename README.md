@@ -124,7 +124,7 @@ pair; the CLIP switch has no effect in Comp Cut.
 | Preset | Mode | DRIVE/TONE/VOL | Source |
 |---|---|---|---|
 | Vintage (default) | Vintage, MOSFET, 2009 | 4 / 5 / 5 | The 2009 unit at its defaults |
-| Vintage standard | Vintage, Standard, 2009 | 5 / 4 / 5 | The 1990s silicon pair, for a pushed amp |
+| Vintage standard | Vintage, Standard, 2009 | 5 / 4 / 5 | The silicon pair, for a pushed amp |
 | Flat mids clean | Flat Mids, MOSFET, 2009 | 2.5 / 5.5 / 6.5 | The manual's FM description at low drive |
 | Comp cut boost | Comp Cut, 2009 | 5 / 5 / 3.5 | The manual/reviews: much louder, VOLUME pulled back |
 | Boost lead | Vintage, MOSFET, 2009, boost on | 4 / 5 / 5, BOOST 6 | The boost footswitch as a solo lift |
