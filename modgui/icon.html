@@ -1,0 +1,27 @@
+<div class="mod-pedal fbo-pedal">
+    <div mod-role="drag-handle" class="mod-drag-handle"></div>
+    <div class="fbo-knob fbo-boost" mod-role="input-control-port" mod-port-symbol="boost" mod-widget="film"></div>
+    <div class="fbo-knob fbo-drive" mod-role="input-control-port" mod-port-symbol="drive" mod-widget="film"></div>
+    <div class="fbo-knob fbo-tone" mod-role="input-control-port" mod-port-symbol="tone" mod-widget="film"></div>
+    <div class="fbo-knob fbo-volume" mod-role="input-control-port" mod-port-symbol="volume" mod-widget="film"></div>
+    <div class="fbo-tog fbo-clip" mod-role="input-control-port" mod-port-symbol="clip" mod-widget="film"></div>
+    <div class="fbo-tog fbo-mode" mod-role="input-control-port" mod-port-symbol="mode" mod-widget="film"></div>
+    <div class="fbo-tog fbo-era" mod-role="input-control-port" mod-port-symbol="era" mod-widget="film"></div>
+    <div class="fbo-boostsw" mod-role="input-control-port" mod-port-symbol="booston" mod-widget="film"></div>
+    <div class="fbo-led" mod-role="bypass-light"></div>
+    <div class="fbo-bypass" mod-role="bypass"></div>
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>

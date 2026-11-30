@@ -1,0 +1,84 @@
+{
+  "$comment": "Source of truth for the Fullbore presets. Edit this file and run 'make presets' to regenerate plugins/Fullbore/Presets.hpp (DPF programs, exported to LV2 presets.ttl/manifest.ttl and to VST3/CLAP). The parameter order below must match the Parameters enum in DistrhoPluginInfo.h (volume, drive, tone, boost, booston, clip, mode, era); program 0 must equal 'defaults'. Mode: 0 = Comp Cut, 1 = Vintage, 2 = Flat Mids. Clip: 0 = Standard, 1 = MOSFET. Era: 0 = 2007, 1 = 2009.",
+  "parameters": [
+    "volume",
+    "drive",
+    "tone",
+    "boost",
+    "booston",
+    "clip",
+    "mode",
+    "era"
+  ],
+  "ranges": {
+    "volume": [0.0, 10.0],
+    "drive": [0.0, 10.0],
+    "tone": [0.0, 10.0],
+    "boost": [0.0, 10.0],
+    "booston": [0.0, 1.0],
+    "clip": [0.0, 1.0],
+    "mode": [0.0, 2.0],
+    "era": [0.0, 1.0]
+  },
+  "integers": ["booston", "clip", "mode", "era"],
+  "defaults": {
+    "volume": 5.0,
+    "drive": 4.0,
+    "tone": 5.0,
+    "boost": 0.0,
+    "booston": 0,
+    "clip": 1,
+    "mode": 1,
+    "era": 1
+  },
+  "presets": [
+    {
+      "name": "Vintage (default)",
+      "values": {
+        "volume": 5.0, "drive": 4.0, "tone": 5.0, "boost": 0.0,
+        "booston": 0, "clip": 1, "mode": 1, "era": 1
+      },
+      "source": "The 2009 FD-2 MOSFET at its own defaults: Vintage mode, MOSFET clipper, noon tone. The manual calls 12-1 o'clock the tone control's neutral range."
+    },
+    {
+      "name": "Vintage standard",
+      "values": {
+        "volume": 5.0, "drive": 5.0, "tone": 4.0, "boost": 0.0,
+        "booston": 0, "clip": 0, "mode": 1, "era": 1
+      },
+      "source": "Vintage mode with the silicon pair (the 'slightly asymmetrical' sound of the 1990s Full-Drive): the classic mid-humped overdrive on top of a pushed amp."
+    },
+    {
+      "name": "Flat mids clean",
+      "values": {
+        "volume": 6.5, "drive": 2.5, "tone": 5.5, "boost": 0.0,
+        "booston": 0, "clip": 1, "mode": 2, "era": 1
+      },
+      "source": "The manual's Flat Mids description (less mid content, more natural) at low drive: with the volume raised it is a near-clean boost, as users describe for FM."
+    },
+    {
+      "name": "Comp cut boost",
+      "values": {
+        "volume": 3.5, "drive": 5.0, "tone": 5.0, "boost": 0.0,
+        "booston": 0, "clip": 1, "mode": 0, "era": 1
+      },
+      "source": "Comp Cut removes the clipper; the manual and reviews warn it is much louder than the other modes, so VOLUME is pulled back. The op-amp's own rails do the limiting."
+    },
+    {
+      "name": "Boost lead",
+      "values": {
+        "volume": 5.0, "drive": 4.0, "tone": 5.0, "boost": 6.0,
+        "booston": 1, "clip": 1, "mode": 1, "era": 1
+      },
+      "source": "The boost footswitch as the solo lift: BOOST adds a second gain setting in series with DRIVE (the manual: a higher gain and volume than Drive 1)."
+    },
+    {
+      "name": "2007 standard",
+      "values": {
+        "volume": 5.0, "drive": 5.0, "tone": 4.5, "boost": 0.0,
+        "booston": 0, "clip": 0, "mode": 1, "era": 0
+      },
+      "source": "The 2007 revision: 47n gain leg (720 Hz mid emphasis) and a germanium diode in the standard clipper. Bernhard d'Uur's comparison: it 'cuts more then fills' and sounds tighter than the 2009 unit."
+    }
+  ]
+}
