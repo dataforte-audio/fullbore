@@ -173,8 +173,12 @@ static bool write_modgui_text(const std::string& dir)
     css += ".fbo-pedal { position: relative; width: " + px(W) + "; height: " + px(H) +
            "; background-image: url(/resources/pedal.png{{{ns}}}); background-size: " +
            px(W) + " " + px(H) + "; background-repeat: no-repeat; }\n";
+    // z-index: mod-ui lays an invisible .mod-drag-handle over the whole pedal
+    // with z-index 20 (html/css/pedals.css), so a control without a z-index
+    // never receives clicks or wheel events - only the footswitch, which mod-ui
+    // gives z-index 20 and a later place in the DOM. 30 puts ours above it.
     css += ".fbo-pedal .fbo-knob, .fbo-pedal .fbo-tog, .fbo-pedal .fbo-boostsw, "
-           ".fbo-pedal .fbo-led, .fbo-pedal .fbo-bypass { position: absolute; }\n";
+           ".fbo-pedal .fbo-led, .fbo-pedal .fbo-bypass { position: absolute; cursor: pointer; z-index: 30; }\n";
     for (int i = 0; i < 4; ++i)
         css += std::string(".fbo-pedal .") + knobCls[i] + " { " +
                place(KX[i], KNOB_Y, KNOB_BOX) + " " + film("knob.png", KNOB_FRAMES, KNOB_BOX) + " }\n";
@@ -186,9 +190,13 @@ static bool write_modgui_text(const std::string& dir)
     }
     css += ".fbo-pedal .fbo-boostsw { " + place(BOOST_CX, BOOST_CY, BOOST_BOX) + " " +
            film("boost.png", 2, BOOST_BOX) + " }\n";
-    css += ".fbo-pedal .fbo-led { " + place(FX[0], LED_Y, LED_BOX) + " " +
-           film("led.png", 2, LED_BOX) + " }\n";
-    css += ".fbo-pedal .fbo-led.on { background-position: -" + px(LED_BOX) + " 0px; }\n";
+    css += ".mod-pedal.fbo-pedal .fbo-led { " + place(FX[0], LED_Y, LED_BOX) + " " +
+           film("led.png", 2, LED_BOX) + " background-position: 0px 0px; }\n";
+    // the bypass light: mod-ui styles every .mod-light.on/.off with its own
+    // 32x32 red-light images (.mod-pedal .mod-light.on/.off in pedals.css),
+    // which would replace our 2-frame strip and stretch/crop it. Out-specify it.
+    css += ".mod-pedal.fbo-pedal .fbo-led.off { background-position: 0px 0px; }\n";
+    css += ".mod-pedal.fbo-pedal .fbo-led.on { background-position: -" + px(LED_BOX) + " 0px; }\n";
     css += ".fbo-pedal .fbo-bypass { " + place(FX[0], FOOT_Y, BYPASS_BOX) +
            " border-radius: 50%; cursor: pointer; }\n";
     css += ".fbo-pedal .mod-pedal-input, .fbo-pedal .mod-pedal-output { top: " + px(210.0) + "; }\n";
