@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dataforte-audio/site-spec/v1/plugin.schema.json",
+  "schema_version": 1,
+  "id": "fullbore",
+  "name": "Fullbore",
+  "tagline": "The Full-Drive 2 MOSFET, traced from a 2009 unit",
+  "categories": [
+    "overdrive"
+  ],
+  "tags": [
+    "mosfet",
+    "tube-screamer",
+    "boost",
+    "full-drive"
+  ],
+  "features": [
+    "2009 circuit traced from a real unit (SN 13685), with a 2007 ERA switch",
+    "MOSFET clipping as the traced diode-connected 2N7000 pair",
+    "Comp Cut / Vintage / Flat Mids on the pedal's own switch",
+    "Footswitchable boost channel in series with DRIVE"
+  ],
+  "based_on": {
+    "circuit": "Full-Drive 2 MOSFET",
+    "maker": "Fulltone",
+    "note": "The 2009 revision is the default; an ERA switch covers the 2007 unit, cross-checked against the Madbean and drdFX traces."
+  },
+  "status": "stable",
+  "hero": "images/hero.png",
+  "hero_alt": "Fullbore at its default settings",
+  "gallery": [],
+  "demos": [],
+  "presets_file": "presets.json",
+  "attribution": [
+    {
+      "name": "DPF",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/DISTRHO/DPF"
+    },
+    {
+      "name": "Faust",
+      "license": "GPL-2.0-or-later",
+      "url": "https://faust.grame.fr"
+    }
+  ],
+  "links": {}
+}
